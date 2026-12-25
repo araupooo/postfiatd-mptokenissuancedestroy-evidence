@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "case": "format_required_id_present",
+      "detail": "sole required field sfMPTokenIssuanceID present: format ok",
+      "pass": true
+    },
+    {
+      "case": "format_required_id_absent_rejected",
+      "detail": "required field absent: template construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_no_optional_fields",
+      "detail": "macro lists exactly one field and it is soeREQUIRED",
+      "pass": true
+    },
+    {
+      "case": "gate_mptokensv1_off_tem_disabled",
+      "detail": "featureMPTokensV1 off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_mptokensv1_on_passes",
+      "detail": "featureMPTokensV1 on -> gate passes",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_invalid_flag",
+      "detail": "gate off plus invalid flag -> temDISABLED, flag not reached",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass",
+      "detail": "flags=0 passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_fully_canonical_sig_pass",
+      "detail": "tfFullyCanonicalSig alone passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_with_batch_feature_pass",
+      "detail": "tfInnerBatchTxn with featureBatch on passes both checks",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "flags=0x00000001 -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_bit29_invalid",
+      "detail": "flags=0x20000000 (just below universal bits) -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_all_bits_invalid",
+      "detail": "flags=0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_unconditional_success_zero_id",
+      "detail": "own preflight succeeds without reading the issuance ID",
+      "pass": true
+    },
+    {
+      "case": "preflight_unconditional_success_any_state",
+      "detail": "own preflight succeeds regardless of ledger state",
+      "pass": true
+    },
+    {
+      "case": "preflight_ignores_issuer_and_amounts",
+      "detail": "issuer mismatch and nonzero amounts do not fail preflight; they are preclaim matters",
+      "pass": true
+    },
+    {
+      "case": "generic_preclaim_failure_precedes_own",
+      "detail": "generic check failure returned before own preclaim runs",
+      "pass": true
+    },
+    {
+      "case": "generic_preclaim_pass_reaches_own",
+      "detail": "generic checks pass, own preclaim decides",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_found",
+      "detail": "issuance absent -> tecOBJECT_NOT_FOUND",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_found_precedes_issuer_check",
+      "detail": "absent issuance wins over any issuer comparison",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issuer_mismatch_no_permission",
+      "detail": "sfIssuer != sfAccount -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mismatch_precedes_outstanding",
+      "detail": "issuer mismatch wins over nonzero outstanding",
+      "pass": true
+    },
+    {
+      "case": "preclaim_mismatch_precedes_locked",
+      "detail": "issuer mismatch wins over nonzero locked",
+      "pass": true
+    },
+    {
+      "case": "preclaim_outstanding_one_has_obligations",
+      "detail": "outstanding=1 -> tecHAS_OBLIGATIONS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_outstanding_max_has_obligations",
+      "detail": "outstanding=2^64-1 -> tecHAS_OBLIGATIONS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_zero_outstanding_locked_absent_success",
+      "detail": "outstanding=0, locked absent (value_or 0) -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_zero_outstanding_locked_zero_success",
+      "detail": "outstanding=0, locked=0 -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_locked_one_has_obligations",
+      "detail": "outstanding=0, locked=1 -> tecHAS_OBLIGATIONS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_locked_max_has_obligations",
+      "detail": "outstanding=0, locked=2^64-1 -> tecHAS_OBLIGATIONS",
+      "pass": true
+    },
+    {
+      "case": "preclaim_outstanding_checked_before_locked",
+      "detail": "both nonzero: outstanding branch reported first",
+      "pass": true
+    },
+    {
+      "case": "preclaim_ignores_other_issuance_fields",
+      "detail": "maximum amount, metadata, fee, scale, domain, mutable flags are never read by preclaim",
+      "pass": true
+    },
+    {
+      "case": "preclaim_ignores_holder_objects_directly",
+      "detail": "holder MPToken entries are never read; only the two amount fields gate destruction",
+      "pass": true
+    },
+    {
+      "case": "apply_issuer_mismatch_tec_internal",
+      "detail": "account != sfIssuer at apply -> tecINTERNAL, no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_false_tef_bad_ledger",
+      "detail": "dirRemove false -> tefBAD_LEDGER",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_false_no_erase_no_decrement",
+      "detail": "dirRemove false: no erase, no owner-count change",
+      "pass": true
+    },
+    {
+      "case": "apply_success_tes",
+      "detail": "all apply steps pass -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_success_effect_order",
+      "detail": "effects in order: dirRemove, erase, owner count -1",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_one_to_zero",
+      "detail": "owner count 1 -> 0 on success",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_five_to_four",
+      "detail": "owner count 5 -> 4 on success (decrement is exactly 1)",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_account_sle_adjust_noop",
+      "detail": "account entry missing: adjustOwnerCount returns early, erase already done, still tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_issuance_no_null_guard",
+      "detail": "peeked issuance dereferenced with no null check in doApply; preclaim is the only existence gate",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_remove_keep_root_false",
+      "detail": "dirRemove called with keepRoot=false on the owner directory",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_not_found_no_effects",
+      "detail": "tecOBJECT_NOT_FOUND propagates, doApply never runs",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_obligations_no_effects",
+      "detail": "tecHAS_OBLIGATIONS propagates, doApply never runs",
+      "pass": true
+    },
+    {
+      "case": "flow_gate_off_no_preclaim_no_effects",
+      "detail": "temDISABLED propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "flow_invalid_flag_no_preclaim_no_effects",
+      "detail": "temINVALID_FLAG propagates with no effects",
+      "pass": true
+    },
+    {
+      "case": "never_creates_issuance_or_holder",
+      "detail": "success effects contain no creation of any entry",
+      "pass": true
+    },
+    {
+      "case": "never_modifies_amounts_or_issuer",
+      "detail": "success effects touch no amount or issuer field; exactly three effects",
+      "pass": true
+    },
+    {
+      "case": "never_transfers_or_pays",
+      "detail": "success effects contain no transfer or payment",
+      "pass": true
+    },
+    {
+      "case": "invariant_exactly_one_deleted_zero_created",
+      "detail": "destroy privilege invariant: one issuance deleted, none created",
+      "pass": true
+    }
+  ],
+  "digest": "306ffccb369ac14c4f76a8bd4b75a236c45536eb70cb1000e4624517238b712c",
+  "overall_pass": true,
+  "passed": 50,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 50
+}
